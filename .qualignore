@@ -1,0 +1,9 @@
+# TLS keys/certs are runtime artifacts only, never committed.
+# Mirrors *.key/*.crt/*.pem entries in .gitignore so qual scans of the
+# live project directory (which contains the bind-mounted TLS material)
+# don't refire generic.secrets.security.detected-private-key.
+rule:generic.secrets.security.detected-private-key.detected-private-key
+*.key
+*.crt
+*.pem
+certs

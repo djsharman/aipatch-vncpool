@@ -1,0 +1,4 @@
+#!/bin/sh
+# vncPool fluxbox startup script — sets wallpaper then starts fluxbox
+feh --no-fehbg --bg-fill /usr/share/vncpool/wallpaper.png &
+exec fluxbox

@@ -1,0 +1,5 @@
+export { isAlive, cleanupXLockFiles } from './xvfb/util.js'
+export { getUinputStdin } from './xvfb/uinput.js'
+export { getDbusAddress, spawnDbusSession } from './xvfb/dbus.js'
+export { spawnXvfb } from './xvfb/xorg.js'
+export { spawnWm, spawnX11vnc, spawnPulseAudio, killPulseAudio, killXvfb } from './xvfb/extras.js'

@@ -1,0 +1,3 @@
+session.screen0.rootCommand:
+session.styleFile:	~/.fluxbox/vncpool-style
+session.menuFile:	~/.fluxbox/menu

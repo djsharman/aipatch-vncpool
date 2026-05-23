@@ -1,0 +1,72 @@
+! vncPool fluxbox style — based on Flux, background intentionally unset so feh wallpaper is not overwritten
+
+toolbar:			flat solid
+toolbar.color:			#0d1829
+toolbar.button:			flat solid
+toolbar.button.color:		#0d1829
+toolbar.button.picColor:	#4d9de0
+toolbar.label:			flat solid
+toolbar.label.color:		#0d1829
+toolbar.label.textColor:	#4d9de0
+toolbar.windowLabel:		flat solid
+toolbar.windowLabel.color:	#0d1829
+toolbar.windowLabel.textColor:	#5ba8f5
+toolbar.clock:			flat solid
+toolbar.clock.color:		#0d1829
+toolbar.clock.textColor:	#4d9de0
+toolbar.justify:		center
+toolbar.font:			sans-10
+
+menu.title:			flat solid
+menu.title.color:		#0d1829
+menu.title.textColor:		#5ba8f5
+menu.title.font:		sans-bold-10
+menu.title.justify:		center
+menu.frame:			flat solid
+menu.frame.color:		#111d33
+menu.frame.textColor:		#c8d8f0
+menu.frame.disableColor:	#2a3a50
+menu.frame.font:		sans-10
+menu.frame.justify:		left
+menu.bullet.position:		right
+menu.bullet:			triangle
+menu.hilite:			flat solid
+menu.hilite.color:		#1a3a6e
+menu.hilite.textColor:		#5ba8f5
+
+window.title.focus:		flat solid
+window.title.focus.color:	#0d1829
+window.title.unfocus:		flat solid
+window.title.unfocus.color:	#0a1220
+window.label.focus:		flat solid
+window.label.focus.color:	#0d1829
+window.label.focus.textColor:	#5ba8f5
+window.label.unfocus:		flat solid
+window.label.unfocus.color:	#0a1220
+window.label.unfocus.textColor:	#2a5a8a
+window.button.focus:		flat solid
+window.button.focus.color:	#0d1829
+window.button.focus.picColor:	#4d9de0
+window.button.unfocus:		flat solid
+window.button.unfocus.color:	#0a1220
+window.button.unfocus.picColor:	#2a5a8a
+window.handle.focus:		flat solid
+window.handle.focus.color:	#0d1829
+window.handle.unfocus:		flat solid
+window.handle.unfocus.color:	#0a1220
+window.grip.focus:		flat solid
+window.grip.focus.color:	#4d9de0
+window.grip.unfocus:		flat solid
+window.grip.unfocus.color:	#1a3a6e
+window.frame.focusColor:	#1a3a6e
+window.frame.unfocusColor:	#0a1220
+window.font:			sans-10
+window.justify:			left
+
+borderColor:			#0a1829
+bevelWidth:			1
+borderWidth:			1
+handleWidth:			3
+
+*textColor:			#c8d8f0
+*Font:				sans-10

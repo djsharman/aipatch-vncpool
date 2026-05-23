@@ -1,0 +1,9 @@
+[begin] (vncPool Desktop)
+  [exec] (Terminator) {terminator}
+  [exec] (Chromium) {chromium --no-sandbox --disable-gpu --disable-dev-shm-usage --no-first-run}
+  [separator]
+  [workspaces] (Workspaces)
+  [separator]
+  [reconfig] (Reload Config)
+  [exit] (Exit Fluxbox)
+[end]

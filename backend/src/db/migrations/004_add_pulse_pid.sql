@@ -1,0 +1,2 @@
+ALTER TABLE displays ADD COLUMN IF NOT EXISTS pulse_pid INTEGER;
+ALTER TABLE displays_archive ADD COLUMN IF NOT EXISTS pulse_pid INTEGER;

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+pgdata/
+.env
+.DS_Store
+feedback/
+
+# TLS certificates
+*.crt
+*.key
+*.pem
+certs/
+.doable-bot.json

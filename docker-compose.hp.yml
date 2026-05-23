@@ -1,0 +1,24 @@
+# docker-compose.hp.yml — overlay for hosts that have the Linux input
+# subsystem available (uinput + /dev/input/event*).
+#
+# Without these, vncPool falls back to xdotool synthesis via Xvfb — which works
+# for X clients but cannot drive Flutter / native apps that read evdev directly.
+# On hp this overlay is enabled automatically by the Makefile when present.
+#
+# Prereq on the host:
+#   sudo modprobe uinput && sudo chmod 666 /dev/uinput
+#
+# To opt in elsewhere:
+#   docker compose -f docker-compose.yml -f docker-compose.hp.yml up -d
+services:
+  vncpool-backend:
+    devices:
+      - /dev/uinput:/dev/uinput
+    device_cgroup_rules:
+      # input event devices (uinput-helper creates /dev/input/event*)
+      - 'c 13:* rmw'
+    volumes:
+      # Share /tmp with host so Xorg/x11vnc sockets are visible host-side
+      - /tmp:/tmp
+      # /dev/input — uinput-helper creates virtual evdev devices here; Xorg reads them
+      - /dev/input:/dev/input

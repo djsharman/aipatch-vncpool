@@ -1,0 +1,52 @@
+services:
+  vncpool-db:
+    image: postgres:16-alpine
+    container_name: vncpool-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-vncpool}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-vncpool}
+      POSTGRES_DB: ${DB_NAME:-vncpool}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5436}:5432"
+    volumes:
+      - ${PGDATA_DIR:-./pgdata}:/var/lib/postgresql/data
+
+  vncpool-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vncpool-backend
+    restart: unless-stopped
+    pid: host
+    network_mode: host
+    shm_size: '2gb'
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    depends_on:
+      - vncpool-db
+    environment:
+      PORT: ${PORT:-7201}
+      # localhost works because network_mode: host shares the host's network stack
+      DATABASE_URL: ${DATABASE_URL:-postgresql://vncpool:vncpool@localhost:5436/vncpool}
+      TLS_CERT: /certs/server.crt
+      TLS_KEY: /certs/server.key
+      SCREENSHOTS_DIR: /screenshots
+      TTL_MINUTES: ${TTL_MINUTES:-30}
+      SWEEPER_INTERVAL_SECONDS: ${SWEEPER_INTERVAL_SECONDS:-60}
+      MAX_CONCURRENT: ${MAX_CONCURRENT:-100}
+      XVFB_RESOLUTION: ${XVFB_RESOLUTION:-1920x1080x24}
+      DISPLAY_START: ${DISPLAY_START:-1000}
+    volumes:
+      # Shared upload folder
+      - ${UPLOADS_DIR:-./vncPoolUploads}:/vncPoolUploads
+      # Screenshots — fixed in-container path; host path is configurable
+      - ${SCREENSHOTS_DIR:-./screenshots}:/screenshots
+      # TLS certs (generate via scripts/generate-cert.sh for fresh installs)
+      - ${TLS_CERT_FILE:-./certs/server.crt}:/certs/server.crt:ro
+      - ${TLS_KEY_FILE:-./certs/server.key}:/certs/server.key:ro
+      - ./frontend/dist:/app/frontend/dist:ro
+      # Native app binaries (Flutter, GTK, etc.) launched via /api/interact/launch-app
+      - ${APPS_DIR:-./vncPoolApps}:/vncPoolApps:ro
